@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>LingoBite</title>
+<script src="config.js"></script>
+<script>
+(function () {
+  var dest = (window.GO_DESTINATION || "").trim();
+  if (!dest || dest.indexOf("http") !== 0) {
+    dest = "https://lingobite.org/";
+  }
+  var code = (window.GOATCOUNTER_CODE || "").trim();
+  var delay = 100;
+  if (code) {
+    var img = new Image();
+    img.src = "https://" + code + ".goatcounter.com/count?p=/go&rnd=" + Math.random();
+    delay = 600;
+  }
+  setTimeout(function () { window.location.replace(dest); }, delay);
+})();
+</script>
+</head>
+<body>
+<p>جارٍ التحويل... <a id="fallback" href="https://lingobite.org/">اضغط هنا لو الصفحة ما حولتش</a></p>
+<script>
+document.getElementById("fallback").href =
+  (window.GO_DESTINATION && window.GO_DESTINATION.indexOf("http") === 0)
+    ? window.GO_DESTINATION
+    : "https://lingobite.org/";
+</script>
+</body>
+</html>
