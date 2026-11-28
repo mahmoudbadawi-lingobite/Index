@@ -435,5 +435,30 @@
   c.addEventListener('animationend',function(e){if(e.animationName==='cookie-pop'){c.classList.remove('pop');}});
 })();
 </script>
+<!-- LingoBite floating social icons (safe add-on, undo: delete this block + the script) -->
+<style>
+#lb-social-float{position:fixed;left:18px;bottom:18px;z-index:9999;display:flex;flex-direction:column;gap:12px;margin:0;padding:0;transition:opacity .25s ease}
+#lb-social-float a{display:flex;align-items:center;gap:0;text-decoration:none;line-height:0}
+#lb-social-float .lb-ico{width:56px;height:56px;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .15s ease;background:transparent}
+#lb-social-float .lb-ico img{width:100%;height:100%;object-fit:contain}
+#lb-social-float .lb-label{max-width:0;overflow:hidden;white-space:nowrap;background:#ffffff;color:#222;font-family:inherit;font-size:14px;font-weight:600;line-height:1;padding:10px 0;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18);margin-left:0;opacity:0;transition:max-width .25s ease,padding .25s ease,margin .25s ease,opacity .25s ease}
+#lb-social-float a:hover .lb-label,#lb-social-float a:focus .lb-label{max-width:200px;padding:10px 16px;margin-left:10px;opacity:1}
+#lb-social-float a:hover .lb-ico,#lb-social-float a:focus .lb-ico{transform:scale(1.12)}
+@media (max-width:600px){#lb-social-float{left:6px;bottom:6px;gap:8px;flex-direction:row;opacity:.55}#lb-social-float:hover,#lb-social-float:focus-within{opacity:1}#lb-social-float.lb-tuck{opacity:0;pointer-events:none}#lb-social-float .lb-ico{width:36px;height:36px}#lb-social-float .lb-label{display:none}}
+</style>
+<div id="lb-social-float">
+  <a href="https://www.youtube.com/@e-lingobite?utm_source=site" target="_blank" rel="noopener" aria-label="Join us on YouTube">
+    <span class="lb-ico"><img src="assets/social/yt-cookie.png" alt="YouTube"></span>
+    <span class="lb-label">Join us on YouTube</span>
+  </a>
+  <a href="https://www.tiktok.com/@e.lingobite?utm_source=site" target="_blank" rel="noopener" aria-label="Join us on TikTok">
+    <span class="lb-ico"><img src="assets/social/tiktok-cookie.png" alt="TikTok"></span>
+    <span class="lb-label">Join us on TikTok</span>
+  </a>
+</div>
+<script>
+(function(){var f=document.getElementById('lb-social-float');if(!f)return;var t;window.addEventListener('scroll',function(){f.classList.add('lb-tuck');clearTimeout(t);t=setTimeout(function(){f.classList.remove('lb-tuck')},400)},{passive:true});})();
+</script>
+
 </body>
 </html>
